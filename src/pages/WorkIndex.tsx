@@ -31,7 +31,9 @@ export default function WorkIndex() {
       for (const link of list.querySelectorAll('a[data-thumb]')) {
         const title = link.querySelector('[data-split]')
         if (!title) continue
-        const split = SplitText.create(title, { type: 'chars' })
+        // words + chars: the word wrappers keep a title from breaking
+        // mid-word when the row is tight
+        const split = SplitText.create(title, { type: 'words,chars' })
         splits.push(split)
         const onEnter = () => {
           gsap.killTweensOf(split.chars)
@@ -93,6 +95,11 @@ export default function WorkIndex() {
                   </span>
                   <span className={`${styles.rowMeta} label-mono`}>
                     {project.medium}
+                    {project.context && (
+                      <span className={styles.rowContext}>
+                        {project.context}
+                      </span>
+                    )}
                   </span>
                   <span className={`${styles.rowYear} label-mono`}>
                     {project.year}

@@ -54,6 +54,13 @@
   text-align: right;
 }
 
+/* Scale cue under the medium — festival, venue or funder */
+.rowContext {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--ink);
+}
+
 .rowYear {
   color: var(--ink-50);
   min-width: 3.2em;
@@ -73,10 +80,46 @@
   color: var(--bio-cyan);
 }
 
-/* Inline thumbnails for touch / narrow viewports; desktop gets the
-   cursor-following preview instead (added with the polish pass) */
+/* Inline thumbnails wherever the cursor-following preview can't run:
+   narrow viewports, touch, and reduced motion (see HoverPreview) */
 .rowThumb {
   display: none;
+}
+
+/* One shape for every row, whatever the source thumbnail's ratio */
+.rowThumb img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+@media (min-width: 761px) and (prefers-reduced-motion: reduce),
+  (min-width: 761px) and (pointer: coarse),
+  (min-width: 761px) and (pointer: none) {
+  .rowLink {
+    grid-template-columns: 3.5rem 8.5rem 1fr auto auto;
+    grid-template-areas: 'index thumb title meta year';
+    align-items: center;
+  }
+  .rowIndex {
+    grid-area: index;
+  }
+  .rowThumb {
+    display: block;
+    grid-area: thumb;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .rowTitle {
+    grid-area: title;
+  }
+  .rowMeta {
+    grid-area: meta;
+  }
+  .rowYear {
+    grid-area: year;
+  }
 }
 
 @media (max-width: 760px) {

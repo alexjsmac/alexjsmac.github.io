@@ -265,10 +265,14 @@ export default function Sunntack() {
                   target="_blank"
                   rel="noreferrer"
                   className={styles.photoLink}
+                  data-dim={p.dim ? '' : undefined}
                   data-st
                 >
                   <img
                     src={p.src}
+                    style={
+                      p.position ? { objectPosition: p.position } : undefined
+                    }
                     width={p.width}
                     height={p.height}
                     alt={p.alt}

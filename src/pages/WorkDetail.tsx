@@ -35,6 +35,7 @@ export default function WorkDetail({ slug }: { slug: string }) {
             </span>
             <p className="label-mono">
               {project.medium} · {project.year}
+              {project.context && ` · ${project.context}`}
             </p>
             <h1 className={`${styles.title} display-hero`}>{project.title}</h1>
             <p className={`${styles.excerpt} body-lg measure`}>

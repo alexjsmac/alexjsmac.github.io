@@ -1,13 +1,17 @@
 import { Link } from 'wouter'
 import { Meta } from '@/components/ui/Meta'
 import { ProjectCard } from '@/components/ui/ProjectCard'
+import { LogoRow } from '@/components/ui/LogoRow'
 import { featured, projects, type ProjectImage } from '@/data/projects'
+import { funders, presenters } from '@/data/supporters'
 import { profile } from '@/data/profile'
 import seo from '@/data/seo.json'
 import manifest from '@/data/image-manifest.json'
 import ttLiveBlue from '@/assets/stills/tt-live-blue.webp'
 import ttCrowd from '@/assets/stills/tt-crowd.webp'
 import ccFacade from '@/assets/stills/cc-facade.webp'
+import reelSrc from '@/assets/reel/home-reel.mp4'
+import { useHeroReel } from '@/lib/useHeroReel'
 import styles from './Home.module.css'
 
 interface Dim {
@@ -41,6 +45,14 @@ const CARD_STILLS: Record<string, ProjectImage> = {
   ),
 }
 
+/** Status caption per work in the hero reel (cues: hero-reel.json). The
+ *  first entry also captions the still, which is the reel's opening shot. */
+const HERO_CAPTIONS: Record<string, string> = {
+  'terminal-taxonomy': 'Terminal Taxonomy — live at Honey Dip Bar, 2026',
+  'concrete-canopy': 'Concrete Canopy — Nuit Blanche London, 2025',
+  'the-commons': 'The Commons — Lumen Festival, Waterloo, 2026',
+}
+
 interface PracticeRow {
   index: string
   title: string
@@ -66,9 +78,9 @@ const PRACTICE: PracticeRow[] = [
   },
   {
     index: '03',
-    title: 'Creative technology — BluHeron Interactive',
+    title: 'Technical art direction — BluHeron Interactive',
     description:
-      'Technical art direction and software for studios, museums, and events — real-time graphics, web, and immersive systems.',
+      'The studio I co-founded and direct — software, real-time graphics, and immersive systems for museums, studios, and events.',
     href: 'https://bluheroninteractive.com',
     external: true,
   },
@@ -108,13 +120,26 @@ function PracticeRowItem({ row }: { row: PracticeRow }) {
 }
 
 export default function Home() {
+  const {
+    ref: reelRef,
+    enabled: reelEnabled,
+    live: reelLive,
+    paused: reelPaused,
+    toggle: toggleReel,
+    slug: reelSlug,
+  } = useHeroReel()
+
   return (
     <>
       <Meta path="/" {...seo['/']} />
 
       {/* Surface — one knockout frame, fused with the ocean */}
       <section className={styles.hero}>
-        <div className={styles.heroMedia} aria-hidden="true">
+        <div
+          className={styles.heroMedia}
+          aria-hidden="true"
+          data-reel={reelLive ? '' : undefined}
+        >
           <img
             src={HERO_STILL.src}
             width={HERO_STILL.width}
@@ -124,6 +149,21 @@ export default function Home() {
             fetchPriority="high"
             decoding="async"
           />
+          {/* Performance ↔ installation reel, over the still. Hidden until
+              it is actually playing, so the still is the fallback. */}
+          {reelEnabled && (
+            <video
+              ref={reelRef}
+              className={styles.heroVideo}
+              data-live={reelLive ? '' : undefined}
+              src={reelSrc}
+              muted
+              loop
+              playsInline
+              preload="auto"
+              tabIndex={-1}
+            />
+          )}
           <span className={styles.heroGrain} />
         </div>
 
@@ -139,21 +179,41 @@ export default function Home() {
             <em className="display-italic">experiences that listen back.</em>
           </p>
           {profile.now && (
-            <p className={`${styles.now} label-mono`} data-reveal>
-              <span className={styles.nowLabel}>{profile.now.label}</span>
-              <Link href={profile.now.href} className={styles.nowLink}>
-                {profile.now.text} →
+            <p className={styles.now} data-reveal>
+              <Link
+                href={profile.now.href}
+                className={`${styles.nowLink} label-mono`}
+              >
+                <span className={styles.nowLabel}>{profile.now.label}</span>
+                <span className={styles.nowText}>
+                  {profile.now.text}
+                  {/* nbsp: the arrow never wraps onto a line of its own */}
+                  <span aria-hidden="true">{'\u00a0→'}</span>
+                </span>
               </Link>
             </p>
           )}
         </div>
 
-        <Link
-          href="/work/terminal-taxonomy"
-          className={`${styles.heroCaption} label-mono`}
-        >
-          Terminal Taxonomy — live at Honey Dip Bar, 2026 →
-        </Link>
+        <div className={styles.heroStatus}>
+          <Link
+            href={`/work/${reelSlug}`}
+            className={`${styles.heroCaption} label-mono`}
+          >
+            {HERO_CAPTIONS[reelSlug]} →
+          </Link>
+          {reelLive && (
+            <button
+              type="button"
+              className={`${styles.reelToggle} label-mono`}
+              onClick={toggleReel}
+              aria-pressed={reelPaused}
+              aria-label="Pause background video"
+            >
+              {reelPaused ? 'Play' : 'Pause'}
+            </button>
+          )}
+        </div>
 
         <p className={`${styles.descend} label-mono`} aria-hidden="true">
           Descend
@@ -195,6 +255,31 @@ export default function Home() {
                 image={CARD_STILLS[project.slug]}
               />
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Funders and presenters */}
+      <section className={styles.support} aria-label="Funders and presenters">
+        <div className={`container ${styles.supportInner}`}>
+          <div className={styles.supportGroup}>
+            <h2 className="label-mono">Supported by</h2>
+            <LogoRow items={funders} label="Funders" />
+            <p className={styles.supportNote}>
+              We acknowledge the support of the{' '}
+              <a
+                href="https://canadacouncil.ca"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Canada Council for the Arts
+              </a>
+              .
+            </p>
+          </div>
+          <div className={styles.supportGroup}>
+            <h2 className="label-mono">Presented with</h2>
+            <LogoRow items={presenters} label="Presenters" />
           </div>
         </div>
       </section>

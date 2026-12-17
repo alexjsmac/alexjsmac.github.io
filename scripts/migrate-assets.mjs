@@ -9,7 +9,14 @@
  * scripts/.cache so the pipeline works offline after the first run.
  */
 import sharp from 'sharp'
-import { mkdir, copyFile, writeFile, readFile, access } from 'node:fs/promises'
+import {
+  mkdir,
+  copyFile,
+  writeFile,
+  readFile,
+  readdir,
+  access,
+} from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -244,6 +251,17 @@ manifest.logos = {}
     .png()
     .toFile(path.join(LOGOS_OUT, 'city-of-london.png'))
   manifest.logos['city-of-london'] = { width: info.width, height: info.height }
+}
+// Every other logo in src/assets/logos was placed by hand, already white on
+// transparent: the Canada Council for the Arts' and Ontario Arts Council's
+// own reverse logos, and white versions of the marks used on the BluHeron
+// site (see src/data/supporters.ts).
+// Record their sizes too, so a re-run keeps them in the manifest.
+for (const file of await readdir(LOGOS_OUT)) {
+  const slug = path.basename(file, '.png')
+  if (!file.endsWith('.png') || manifest.logos[slug]) continue
+  const { width, height } = await sharp(path.join(LOGOS_OUT, file)).metadata()
+  manifest.logos[slug] = { width, height }
 }
 console.log('✓ funder logos')
 

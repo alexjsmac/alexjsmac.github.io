@@ -5,6 +5,7 @@
     "year": 2026,
     "excerpt": "An interactive quadraphonic sound and light installation that stages the tragedy of the commons as a shared atmosphere — made for Lumen Festival, Waterloo",
     "medium": "Interactive A/V installation",
+    "context": "Lumen Festival",
     "materials": [
       "TouchDesigner",
       "Bitwig Studio",
@@ -29,6 +30,7 @@
     "year": 2026,
     "excerpt": "A live visual installation co-created by everyone in the room — prepared for Avant Mutek, Toronto",
     "medium": "Live visual installation",
+    "context": "Avant Mutek",
     "materials": [
       "Custom web application",
       "TypeScript",
@@ -57,6 +59,7 @@
     "year": 2026,
     "excerpt": "A live audiovisual meditation on the erosion of language and life in the age of algorithmic mediation",
     "medium": "Live A/V performance",
+    "context": "Honey Dip Bar",
     "materials": [
       "TouchDesigner",
       "TDBitwig",
@@ -83,6 +86,7 @@
     "year": 2025,
     "excerpt": "An interactive projection mapping installation for Nuit Blanche London 2025",
     "medium": "Outdoor interactive projection",
+    "context": "Nuit Blanche London",
     "materials": [
       "TouchDesigner",
       "Projection mapping",
@@ -109,6 +113,7 @@
     "year": 2025,
     "excerpt": "An immersive art showcase series in London, Ontario — live audiovisual performance, installations, film, and talks",
     "medium": "Event series · Curation & production",
+    "context": "London Arts Council",
     "materials": [
       "Curation & production",
       "Live A/V performance",
@@ -131,6 +136,7 @@
     "year": 2025,
     "excerpt": "A projection mapping piece exploring the creative possibilities of manipulating a tree structure in space",
     "medium": "Projection mapping",
+    "context": "Ontario Arts Council",
     "materials": [
       "Microsoft Kinect",
       "TouchDesigner",
@@ -171,6 +177,7 @@
     "year": 2024,
     "excerpt": "An immersive, interactive installation about noise pollution in the ocean",
     "medium": "Interactive A/V installation",
+    "context": "Ocean Week Canada",
     "materials": [
       "TouchDesigner",
       "MediaPipe",
@@ -217,6 +224,7 @@
     "year": 2023,
     "excerpt": "A VR forest exploration through sound and space",
     "medium": "VR sound installation",
+    "context": "Canada Council for the Arts",
     "materials": [
       "Pure Data",
       "Godot",
@@ -239,6 +247,7 @@
     "year": 2022,
     "excerpt": "Interactive quad-channel sound installation on the delicate balance of phytoplankton ecosystems",
     "medium": "Quad-channel sound installation",
+    "context": "Canada Council for the Arts",
     "materials": [
       "Pure Data",
       "Processing",
@@ -259,6 +268,7 @@
     "year": 2021,
     "excerpt": "Data sonification web art in virtual reality",
     "medium": "WebVR data sonification",
+    "context": "Canada Council for the Arts",
     "materials": [
       "A-Frame",
       "Sea level data",
@@ -385,6 +395,7 @@
     "year": 2020,
     "excerpt": "An interactive virtual reality sound installation shared between headset and room",
     "medium": "VR sound installation",
+    "context": "McMaster University",
     "materials": [
       "Oculus Rift",
       "Unity",
@@ -405,6 +416,7 @@
     "year": 2019,
     "excerpt": "Six-channel sound installation on industrial noise intruding into residential life",
     "medium": "6-channel sound installation",
+    "context": "McMaster University",
     "materials": [
       "Arduino",
       "SuperCollider",

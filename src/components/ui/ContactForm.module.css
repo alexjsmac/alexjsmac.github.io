@@ -19,6 +19,7 @@
 
 .field label {
   color: var(--bio-cyan);
+  font-size: 0.85rem;
 }
 
 .input {
@@ -30,6 +31,11 @@
   border-radius: 0;
   padding: 0.55rem 0.1rem;
   transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.input::placeholder {
+  color: var(--ink-35);
+  opacity: 1;
 }
 
 .input:hover {

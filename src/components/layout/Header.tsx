@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'wouter'
 import { Magnetic } from '@/components/ui/MagneticLink'
+import { profile } from '@/data/profile'
 import { SoundToggle } from './SoundToggle'
 import styles from './Header.module.css'
 
@@ -35,6 +36,22 @@ export function Header() {
               </Magnetic>
             </Link>
           ))}
+          {/* The studio is a first-class destination, not a footnote */}
+          <a
+            href={profile.bluheron.url}
+            target="_blank"
+            rel="noreferrer"
+            className={styles.navLink}
+            aria-label={`Studio — ${profile.bluheron.name} (opens in a new tab)`}
+          >
+            <Magnetic>
+              <span className={styles.navIndex}>0{NAV.length + 1}</span>{' '}
+              Studio{' '}
+              <span className={styles.navExternal} aria-hidden="true">
+                ↗
+              </span>
+            </Magnetic>
+          </a>
           <SoundToggle />
         </nav>
       </div>

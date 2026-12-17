@@ -10,8 +10,9 @@ export const profile = {
   ],
   location: 'London, Ontario, Canada',
   /**
-   * One line under the hero — keep it fresh: the latest or next show.
-   * Set to null to hide.
+   * The homepage call to action, under the hero — keep it fresh: the next
+   * show, a new release, a BluHeron project, a newsletter. Set to null to
+   * hide.
    */
   now: {
     label: 'Out now',

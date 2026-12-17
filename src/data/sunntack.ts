@@ -34,12 +34,22 @@ export interface PressPhoto {
   alt: string
   /** Print-quality original in public/press/ */
   download: string
+  /** On-page framing for the grid crop (CSS object-position) */
+  position?: string
+  /** Bright daylight shots: graded down on the page so they sit with the
+   *  stage photos. The download stays the untouched original. */
+  dim?: boolean
 }
 
-function photo(slug: string, src: string, alt: string): PressPhoto {
+function photo(
+  slug: string,
+  src: string,
+  alt: string,
+  display: Pick<PressPhoto, 'position' | 'dim'> = {},
+): PressPhoto {
   const dim = pressDims[slug]
   if (!dim) throw new Error(`Missing press image "${slug}" — run npm run migrate`)
-  return { src, ...dim, alt, download: `/press/${slug}.jpg` }
+  return { src, ...dim, alt, download: `/press/${slug}.jpg`, ...display }
 }
 
 export interface Show {
@@ -251,7 +261,11 @@ export const sunntack = {
       live2,
       'Sunntack on stage at London Music Hall with laptop and modular synthesizer',
     ),
-    photo('sunntack-portrait', portrait, 'Portrait of Sunntack in the studio'),
+    // Square daylight portrait: frame low so the 4:3 crop keeps the chin
+    photo('sunntack-portrait', portrait, 'Portrait of Sunntack in the studio', {
+      position: '50% 86%',
+      dim: true,
+    }),
   ],
 
   links: [

@@ -29,15 +29,28 @@
 
 .value {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.68rem;
   letter-spacing: 0.08em;
-  color: var(--ink-50);
+  color: var(--ink-60);
   text-shadow: 0 1px 12px rgba(2, 6, 16, 0.65);
   writing-mode: vertical-rl;
 }
 
+/* Narrow screens: no room for the rail, so the readout alone sits in the
+   bottom corner */
 @media (max-width: 860px) {
   .gauge {
+    top: auto;
+    right: var(--gutter);
+    bottom: 0.9rem;
+    translate: none;
+  }
+  .track {
     display: none;
+  }
+  .value {
+    writing-mode: horizontal-tb;
+    font-size: 0.62rem;
+    color: var(--ink-50);
   }
 }

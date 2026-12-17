@@ -33,6 +33,24 @@
   filter: saturate(0.92);
 }
 
+/* The reel sits exactly over the still and fades in once it plays */
+.heroVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 32%;
+  /* A little under the still's grade: the façade clips run bright */
+  filter: saturate(0.88) brightness(0.86);
+  opacity: 0;
+  transition: opacity 900ms var(--ease-out);
+}
+
+.heroVideo[data-live] {
+  opacity: 1;
+}
+
 /* Type scrim + depth tint */
 .heroMedia::after {
   content: '';
@@ -46,6 +64,20 @@
       rgba(2, 6, 16, 0.08) 60%
     ),
     linear-gradient(105deg, rgba(6, 27, 48, 0.45), rgba(2, 6, 16, 0) 55%);
+}
+
+/* With the reel live the frame changes under the type, and some clips are
+   far brighter than the still — hold the scrim higher up the text block */
+.heroMedia[data-reel]::after {
+  background:
+    linear-gradient(
+      to top,
+      rgba(2, 6, 16, 0.9) 0%,
+      rgba(2, 6, 16, 0.62) 36%,
+      rgba(2, 6, 16, 0.34) 62%,
+      rgba(2, 6, 16, 0.1) 82%
+    ),
+    linear-gradient(105deg, rgba(6, 27, 48, 0.5), rgba(2, 6, 16, 0) 60%);
 }
 
 /* Film grain matching the scene's post noise */
@@ -76,32 +108,76 @@
   color: var(--ink);
 }
 
+/* The page's one call to action — rotates with whatever's current
+   (profile.now), so it has to read as the thing to click */
 .now {
-  margin-top: 1.4rem;
+  margin-top: 2rem;
+}
+
+.nowLink {
   display: inline-flex;
-  gap: 0.8rem;
+  flex-wrap: wrap;
   align-items: baseline;
+  gap: 0.35rem 0.9rem;
+  font-size: 0.82rem;
+  color: var(--ink);
+  background: rgba(2, 6, 16, 0.45);
+  border: 1px solid var(--bio-cyan);
+  border-radius: 999px;
+  padding: 0.95rem 1.6rem;
+  backdrop-filter: blur(6px);
+  transition: background var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
 }
 
 .nowLabel {
   color: var(--bio-cyan);
   white-space: nowrap;
-}
-
-.nowLink {
-  color: var(--ink-60);
   transition: color var(--dur-fast) var(--ease-out);
 }
 
-.nowLink:hover {
+.nowLink:hover,
+.nowLink:focus-visible {
+  background: var(--bio-cyan);
+  color: var(--abyss);
+}
+
+.nowLink:hover .nowLabel,
+.nowLink:focus-visible .nowLabel {
+  color: var(--abyss);
+}
+
+@media (max-width: 640px) {
+  .nowLink {
+    border-radius: 1.4rem;
+    padding: 0.85rem 1.2rem;
+  }
+}
+
+/* Bottom-right status: which work is on screen, and the reel's pause */
+.heroStatus {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 2rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 1.4rem;
+}
+
+.reelToggle {
+  color: var(--ink-50);
+  padding: 0.3rem 0;
+  text-shadow: 0 1px 12px rgba(2, 6, 16, 0.65);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.reelToggle:hover {
   color: var(--bio-cyan);
 }
 
 /* Which work you're looking at — teamLab-style status caption */
 .heroCaption {
-  position: absolute;
-  right: var(--gutter);
-  bottom: 2rem;
   color: var(--ink-60);
   text-align: right;
   max-width: 46ch;
@@ -234,7 +310,72 @@
 
 /* Selected works */
 .works {
-  padding-block: var(--section);
+  padding-top: var(--section);
+  padding-bottom: calc(var(--section) * 0.6);
+}
+
+/* Funders and presenters: a quiet band that closes the page */
+.support {
+  padding-bottom: calc(var(--section) * 0.25);
+}
+
+.supportInner {
+  display: grid;
+  gap: clamp(2rem, 5vh, 3rem);
+}
+
+.supportInner::before {
+  content: '';
+  border-top: 1px solid var(--line);
+}
+
+.supportGroup {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  align-items: start;
+  gap: 1rem 2rem;
+}
+
+/* Sit the label on the centre line of the first row of marks */
+.supportGroup > h2 {
+  line-height: 1;
+  padding-top: 1.4rem;
+}
+
+/* The Canada Council asks that its logo be paired with this sentence and
+   a link to its site */
+.supportNote {
+  grid-column: 2;
+  font-size: var(--step--1);
+  color: var(--ink-50);
+}
+
+.supportNote a {
+  color: var(--ink-60);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.2em;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.supportNote a:hover,
+.supportNote a:focus-visible {
+  color: var(--bio-cyan);
+}
+
+@media (max-width: 760px) {
+  .supportNote {
+    grid-column: 1;
+  }
+
+  .supportGroup {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .supportGroup > h2 {
+    padding-top: 0;
+  }
 }
 
 .worksHeader {

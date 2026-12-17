@@ -1,6 +1,7 @@
 import { Meta } from '@/components/ui/Meta'
 import { ContactForm } from '@/components/ui/ContactForm'
 import { profile } from '@/data/profile'
+import { depthMeters } from '@/scene/moods'
 import seo from '@/data/seo.json'
 import styles from './Contact.module.css'
 
@@ -10,7 +11,10 @@ export default function Contact() {
       <Meta path="/contact" {...seo['/contact']} />
       <section className={styles.page}>
         <div className="container">
-          <p className="label-mono">Contact · 4000m</p>
+          {/* Same number the depth gauge reads at the top of this page */}
+          <p className="label-mono">
+            Contact · {depthMeters('contact', 0)}m
+          </p>
           <h1 className={`${styles.title} display-hero`}>
             Let’s make something{' '}
             <em className="display-italic">resonant</em>

@@ -47,11 +47,16 @@ export interface Project {
   year: number
   excerpt: string
   medium: string
+  /** Short scale cue — the venue, festival or funder the work is known by,
+   *  e.g. "Lumen Festival". Shown beside the medium on the index. */
+  context?: string
   materials: string[]
   /** Absent for photo-documented work (e.g. event series) */
   video?: ProjectVideo
   hero: ProjectImage
   thumb: ProjectImage
+  /** Short muted loop for the home card (scripts/build-motion.mjs) */
+  loop?: string
   gallery?: ProjectImage[]
   galleryCaption?: string
   links?: ProjectLink[]
@@ -103,6 +108,10 @@ const thumbSrcs = import.meta.glob<string>('../assets/work/*/thumb.webp', {
   eager: true,
   import: 'default',
 })
+const loopSrcs = import.meta.glob<string>('../assets/work/*/loop.mp4', {
+  eager: true,
+  import: 'default',
+})
 const gallerySrcs = import.meta.glob<string>(
   '../assets/work/*/gallery-*.webp',
   { eager: true, import: 'default' },
@@ -148,10 +157,12 @@ export const projects: Project[] = meta.map((m) => {
     year: m.year,
     excerpt: m.excerpt,
     medium: m.medium,
+    context: 'context' in m ? m.context : undefined,
     materials: m.materials,
     video: 'video' in m ? (m.video as ProjectVideo) : undefined,
     hero: image(m.slug, 'hero', m.heroAlt),
     thumb: image(m.slug, 'thumb', m.heroAlt),
+    loop: loopSrcs[`../assets/work/${m.slug}/loop.mp4`],
     gallery: gallery(m.slug, m.title),
     galleryCaption: 'galleryCaption' in m ? m.galleryCaption : undefined,
     links: 'links' in m ? m.links : undefined,
