@@ -55,6 +55,8 @@ export interface Project {
   video?: ProjectVideo
   hero: ProjectImage
   thumb: ProjectImage
+  /** Short muted loop for the home card (scripts/build-motion.mjs) */
+  loop?: string
   gallery?: ProjectImage[]
   galleryCaption?: string
   links?: ProjectLink[]
@@ -103,6 +105,10 @@ const heroSrcs = import.meta.glob<string>('../assets/work/*/hero.webp', {
   import: 'default',
 })
 const thumbSrcs = import.meta.glob<string>('../assets/work/*/thumb.webp', {
+  eager: true,
+  import: 'default',
+})
+const loopSrcs = import.meta.glob<string>('../assets/work/*/loop.mp4', {
   eager: true,
   import: 'default',
 })
@@ -156,6 +162,7 @@ export const projects: Project[] = meta.map((m) => {
     video: 'video' in m ? (m.video as ProjectVideo) : undefined,
     hero: image(m.slug, 'hero', m.heroAlt),
     thumb: image(m.slug, 'thumb', m.heroAlt),
+    loop: loopSrcs[`../assets/work/${m.slug}/loop.mp4`],
     gallery: gallery(m.slug, m.title),
     galleryCaption: 'galleryCaption' in m ? m.galleryCaption : undefined,
     links: 'links' in m ? m.links : undefined,

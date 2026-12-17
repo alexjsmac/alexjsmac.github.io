@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import cues from '@/data/hero-reel.json'
-import { useAppStore } from '@/store/app'
-import { useReducedMotion } from './useReducedMotion'
+import { useAmbientMotion } from './useAmbientMotion'
 
 /** Work on screen at a given second of the reel (cue sheet from the build). */
 function slugAt(time: number): string {
@@ -9,28 +8,18 @@ function slugAt(time: number): string {
   return cues[0]!.slug
 }
 
-function prefersLessData(): boolean {
-  const connection = (
-    navigator as Navigator & { connection?: { saveData?: boolean } }
-  ).connection
-  return connection?.saveData === true
-}
-
 /**
  * Drives the home hero's background reel.
  *
  * The reel is strictly an enhancement over the hero still: it only mounts
- * once the visitor is past the intro gate, never under reduced motion or
- * Save-Data, and only reports `live` after the browser has actually started
- * playing it — so a blocked autoplay (iOS Low Power Mode) or a failed load
- * just leaves the still in place. It pauses while the hero is off screen,
+ * when ambient motion is allowed (see useAmbientMotion), and only reports
+ * `live` after the browser has actually started playing it — so a blocked
+ * autoplay (iOS Low Power Mode) or a failed load just leaves the still in
+ * place. It pauses while the hero is off screen,
  * and the visitor can pause it themselves.
  */
 export function useHeroReel() {
-  const reduced = useReducedMotion()
-  const introDismissed = useAppStore((s) => s.introDismissed)
-  const [lessData] = useState(prefersLessData)
-  const enabled = introDismissed && !reduced && !lessData
+  const enabled = useAmbientMotion()
 
   const ref = useRef<HTMLVideoElement>(null)
   const [live, setLive] = useState(false)

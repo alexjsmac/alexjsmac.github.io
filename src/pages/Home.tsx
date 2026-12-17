@@ -48,6 +48,7 @@ const CARD_STILLS: Record<string, ProjectImage> = {
 const HERO_CAPTIONS: Record<string, string> = {
   'terminal-taxonomy': 'Terminal Taxonomy — live at Honey Dip Bar, 2026',
   'concrete-canopy': 'Concrete Canopy — Nuit Blanche London, 2025',
+  'the-commons': 'The Commons — Lumen Festival, Waterloo, 2026',
 }
 
 interface PracticeRow {
