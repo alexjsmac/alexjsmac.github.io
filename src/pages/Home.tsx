@@ -265,6 +265,17 @@ export default function Home() {
           <div className={styles.supportGroup}>
             <h2 className="label-mono">Supported by</h2>
             <LogoRow items={funders} label="Funders" />
+            <p className={styles.supportNote}>
+              We acknowledge the support of the{' '}
+              <a
+                href="https://canadacouncil.ca"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Canada Council for the Arts
+              </a>
+              .
+            </p>
           </div>
           <div className={styles.supportGroup}>
             <h2 className="label-mono">Presented with</h2>
