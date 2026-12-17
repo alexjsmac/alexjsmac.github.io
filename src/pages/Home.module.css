@@ -33,6 +33,24 @@
   filter: saturate(0.92);
 }
 
+/* The reel sits exactly over the still and fades in once it plays */
+.heroVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 32%;
+  /* A little under the still's grade: the façade clips run bright */
+  filter: saturate(0.88) brightness(0.86);
+  opacity: 0;
+  transition: opacity 900ms var(--ease-out);
+}
+
+.heroVideo[data-live] {
+  opacity: 1;
+}
+
 /* Type scrim + depth tint */
 .heroMedia::after {
   content: '';
@@ -46,6 +64,20 @@
       rgba(2, 6, 16, 0.08) 60%
     ),
     linear-gradient(105deg, rgba(6, 27, 48, 0.45), rgba(2, 6, 16, 0) 55%);
+}
+
+/* With the reel live the frame changes under the type, and some clips are
+   far brighter than the still — hold the scrim higher up the text block */
+.heroMedia[data-reel]::after {
+  background:
+    linear-gradient(
+      to top,
+      rgba(2, 6, 16, 0.9) 0%,
+      rgba(2, 6, 16, 0.62) 36%,
+      rgba(2, 6, 16, 0.34) 62%,
+      rgba(2, 6, 16, 0.1) 82%
+    ),
+    linear-gradient(105deg, rgba(6, 27, 48, 0.5), rgba(2, 6, 16, 0) 60%);
 }
 
 /* Film grain matching the scene's post noise */
@@ -122,11 +154,30 @@
   }
 }
 
-/* Which work you're looking at — teamLab-style status caption */
-.heroCaption {
+/* Bottom-right status: which work is on screen, and the reel's pause */
+.heroStatus {
   position: absolute;
   right: var(--gutter);
   bottom: 2rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 1.4rem;
+}
+
+.reelToggle {
+  color: var(--ink-50);
+  padding: 0.3rem 0;
+  text-shadow: 0 1px 12px rgba(2, 6, 16, 0.65);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.reelToggle:hover {
+  color: var(--bio-cyan);
+}
+
+/* Which work you're looking at — teamLab-style status caption */
+.heroCaption {
   color: var(--ink-60);
   text-align: right;
   max-width: 46ch;

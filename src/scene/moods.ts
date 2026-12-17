@@ -86,6 +86,14 @@ export function depthAt(key: string, progress: number): number {
   return from + (to - from) * progress
 }
 
+/** The column's floor, for anything that prints depth in meters. */
+export const MAX_DEPTH_METERS = 4000
+
+/** Whole meters for a route at a scroll progress — what the gauge shows. */
+export function depthMeters(key: string, progress: number): number {
+  return Math.round(depthAt(key, progress) * MAX_DEPTH_METERS)
+}
+
 /** Water column, surface → abyss. Linear-space mirrors of the CSS tokens. */
 export const RAMP_HEX = [
   '#0d3b5e',

@@ -284,6 +284,18 @@
   opacity: 1;
 }
 
+/* Daylight photo among stage photos: pull it into the page's night
+   palette. Hover lifts it part-way; the linked original is untouched. */
+.photoLink[data-dim] img {
+  filter: brightness(0.6) saturate(0.7) contrast(1.06);
+  transition: transform 700ms var(--ease-out), opacity 400ms var(--ease-out),
+    filter 400ms var(--ease-out);
+}
+
+.photoLink[data-dim]:hover img {
+  filter: brightness(0.8) saturate(0.85);
+}
+
 /* Bio */
 .bio {
   max-width: 68ch;

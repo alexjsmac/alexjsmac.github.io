@@ -86,6 +86,14 @@
   display: none;
 }
 
+/* One shape for every row, whatever the source thumbnail's ratio */
+.rowThumb img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
 @media (min-width: 761px) and (prefers-reduced-motion: reduce),
   (min-width: 761px) and (pointer: coarse),
   (min-width: 761px) and (pointer: none) {

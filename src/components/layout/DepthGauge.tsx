@@ -1,10 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { frameBus } from '@/lib/frameBus'
 import { useAppStore } from '@/store/app'
-import { depthAt } from '@/scene/moods'
+import { depthAt, MAX_DEPTH_METERS } from '@/scene/moods'
 import styles from './DepthGauge.module.css'
-
-const MAX_METERS = 4000
 
 /**
  * Right-edge depth readout — the site as a scientific instrument.
@@ -26,7 +24,7 @@ export function DepthGauge() {
         useAppStore.getState().moodKey,
         frameBus.scroll.progress,
       )
-      const meters = Math.round(depth * MAX_METERS)
+      const meters = Math.round(depth * MAX_DEPTH_METERS)
       if (meters !== lastShown.current) {
         lastShown.current = meters
         if (value.current) value.current.textContent = `−${meters}m`

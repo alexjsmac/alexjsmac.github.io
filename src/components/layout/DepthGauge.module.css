@@ -36,8 +36,21 @@
   writing-mode: vertical-rl;
 }
 
+/* Narrow screens: no room for the rail, so the readout alone sits in the
+   bottom corner */
 @media (max-width: 860px) {
   .gauge {
+    top: auto;
+    right: var(--gutter);
+    bottom: 0.9rem;
+    translate: none;
+  }
+  .track {
     display: none;
+  }
+  .value {
+    writing-mode: horizontal-tb;
+    font-size: 0.62rem;
+    color: var(--ink-50);
   }
 }

@@ -8,6 +8,8 @@ import manifest from '@/data/image-manifest.json'
 import ttLiveBlue from '@/assets/stills/tt-live-blue.webp'
 import ttCrowd from '@/assets/stills/tt-crowd.webp'
 import ccFacade from '@/assets/stills/cc-facade.webp'
+import reelSrc from '@/assets/reel/home-reel.mp4'
+import { useHeroReel } from '@/lib/useHeroReel'
 import styles from './Home.module.css'
 
 interface Dim {
@@ -39,6 +41,13 @@ const CARD_STILLS: Record<string, ProjectImage> = {
     ccFacade,
     'The Kingsmill’s façade wrapped floor-to-roof in botanical projection at night',
   ),
+}
+
+/** Status caption per work in the hero reel (cues: hero-reel.json). The
+ *  first entry also captions the still, which is the reel's opening shot. */
+const HERO_CAPTIONS: Record<string, string> = {
+  'terminal-taxonomy': 'Terminal Taxonomy — live at Honey Dip Bar, 2026',
+  'concrete-canopy': 'Concrete Canopy — Nuit Blanche London, 2025',
 }
 
 interface PracticeRow {
@@ -108,13 +117,26 @@ function PracticeRowItem({ row }: { row: PracticeRow }) {
 }
 
 export default function Home() {
+  const {
+    ref: reelRef,
+    enabled: reelEnabled,
+    live: reelLive,
+    paused: reelPaused,
+    toggle: toggleReel,
+    slug: reelSlug,
+  } = useHeroReel()
+
   return (
     <>
       <Meta path="/" {...seo['/']} />
 
       {/* Surface — one knockout frame, fused with the ocean */}
       <section className={styles.hero}>
-        <div className={styles.heroMedia} aria-hidden="true">
+        <div
+          className={styles.heroMedia}
+          aria-hidden="true"
+          data-reel={reelLive ? '' : undefined}
+        >
           <img
             src={HERO_STILL.src}
             width={HERO_STILL.width}
@@ -124,6 +146,21 @@ export default function Home() {
             fetchPriority="high"
             decoding="async"
           />
+          {/* Performance ↔ installation reel, over the still. Hidden until
+              it is actually playing, so the still is the fallback. */}
+          {reelEnabled && (
+            <video
+              ref={reelRef}
+              className={styles.heroVideo}
+              data-live={reelLive ? '' : undefined}
+              src={reelSrc}
+              muted
+              loop
+              playsInline
+              preload="auto"
+              tabIndex={-1}
+            />
+          )}
           <span className={styles.heroGrain} />
         </div>
 
@@ -155,12 +192,25 @@ export default function Home() {
           )}
         </div>
 
-        <Link
-          href="/work/terminal-taxonomy"
-          className={`${styles.heroCaption} label-mono`}
-        >
-          Terminal Taxonomy — live at Honey Dip Bar, 2026 →
-        </Link>
+        <div className={styles.heroStatus}>
+          <Link
+            href={`/work/${reelSlug}`}
+            className={`${styles.heroCaption} label-mono`}
+          >
+            {HERO_CAPTIONS[reelSlug]} →
+          </Link>
+          {reelLive && (
+            <button
+              type="button"
+              className={`${styles.reelToggle} label-mono`}
+              onClick={toggleReel}
+              aria-pressed={reelPaused}
+              aria-label="Pause background video"
+            >
+              {reelPaused ? 'Play' : 'Pause'}
+            </button>
+          )}
+        </div>
 
         <p className={`${styles.descend} label-mono`} aria-hidden="true">
           Descend
