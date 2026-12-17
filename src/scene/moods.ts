@@ -79,6 +79,13 @@ export function moodOf(key: string): SceneMood {
   return MOODS[key] ?? MOODS.home!
 }
 
+/** Depth through the water column (0..1) for a route at a scroll progress.
+ *  Pure, so the depth gauge can read it even when the scene never mounts. */
+export function depthAt(key: string, progress: number): number {
+  const [from, to] = moodOf(key).depthRange
+  return from + (to - from) * progress
+}
+
 /** Water column, surface → abyss. Linear-space mirrors of the CSS tokens. */
 export const RAMP_HEX = [
   '#0d3b5e',

@@ -76,7 +76,8 @@
 }
 
 @media (max-width: 640px) {
-  .navIndex {
+  .navIndex,
+  .navExternal {
     display: none;
   }
   /* Two header rows: hold the scrim at strength through both before fading */
@@ -103,5 +104,16 @@
   .navLink {
     font-size: 0.66rem;
     letter-spacing: 0.06em;
+  }
+}
+
+/* Five links + the sound toggle on the smallest phones */
+@media (max-width: 400px) {
+  .nav {
+    gap: 0.35rem;
+  }
+  .navLink {
+    font-size: 0.62rem;
+    letter-spacing: 0.03em;
   }
 }

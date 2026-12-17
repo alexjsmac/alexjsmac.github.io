@@ -6,7 +6,7 @@ import { useAppStore } from '@/store/app'
 import { sampleAudio } from '@/audio/analysis'
 import { audioEngine } from '@/audio/engine'
 import { sharedUniforms } from './uniforms'
-import { moodOf, rampColor, RAMP_COLORS } from './moods'
+import { depthAt, moodOf, rampColor, RAMP_COLORS } from './moods'
 
 /** Damped live mood values — Effects reads bloom from here each frame. */
 export const moodState = {
@@ -39,9 +39,9 @@ export function MoodController() {
     const d = Math.min(delta, 0.1)
     sharedUniforms.uTime.value += d
 
-    const mood = moodOf(useAppStore.getState().moodKey)
-    const [from, to] = mood.depthRange
-    frameBus.depth = from + (to - from) * frameBus.scroll.progress
+    const { moodKey } = useAppStore.getState()
+    const mood = moodOf(moodKey)
+    frameBus.depth = depthAt(moodKey, frameBus.scroll.progress)
 
     const u = sharedUniforms
     // 4.0 keeps route-change mood shifts cinematic while tracking scroll

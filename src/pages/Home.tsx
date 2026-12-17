@@ -66,9 +66,9 @@ const PRACTICE: PracticeRow[] = [
   },
   {
     index: '03',
-    title: 'Creative technology — BluHeron Interactive',
+    title: 'Technical art direction — BluHeron Interactive',
     description:
-      'Technical art direction and software for studios, museums, and events — real-time graphics, web, and immersive systems.',
+      'The studio I co-founded and direct — software, real-time graphics, and immersive systems for museums, studios, and events.',
     href: 'https://bluheroninteractive.com',
     external: true,
   },
@@ -139,10 +139,17 @@ export default function Home() {
             <em className="display-italic">experiences that listen back.</em>
           </p>
           {profile.now && (
-            <p className={`${styles.now} label-mono`} data-reveal>
-              <span className={styles.nowLabel}>{profile.now.label}</span>
-              <Link href={profile.now.href} className={styles.nowLink}>
-                {profile.now.text} →
+            <p className={styles.now} data-reveal>
+              <Link
+                href={profile.now.href}
+                className={`${styles.nowLink} label-mono`}
+              >
+                <span className={styles.nowLabel}>{profile.now.label}</span>
+                <span className={styles.nowText}>
+                  {profile.now.text}
+                  {/* nbsp: the arrow never wraps onto a line of its own */}
+                  <span aria-hidden="true">{'\u00a0→'}</span>
+                </span>
               </Link>
             </p>
           )}

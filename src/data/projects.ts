@@ -47,6 +47,9 @@ export interface Project {
   year: number
   excerpt: string
   medium: string
+  /** Short scale cue — the venue, festival or funder the work is known by,
+   *  e.g. "Lumen Festival". Shown beside the medium on the index. */
+  context?: string
   materials: string[]
   /** Absent for photo-documented work (e.g. event series) */
   video?: ProjectVideo
@@ -148,6 +151,7 @@ export const projects: Project[] = meta.map((m) => {
     year: m.year,
     excerpt: m.excerpt,
     medium: m.medium,
+    context: 'context' in m ? m.context : undefined,
     materials: m.materials,
     video: 'video' in m ? (m.video as ProjectVideo) : undefined,
     hero: image(m.slug, 'hero', m.heroAlt),

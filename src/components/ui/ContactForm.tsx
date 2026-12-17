@@ -72,6 +72,7 @@ export function ContactForm() {
             type="text"
             required
             autoComplete="name"
+            placeholder="Your name"
             className={styles.input}
           />
         </div>
@@ -85,6 +86,7 @@ export function ContactForm() {
             type="email"
             required
             autoComplete="email"
+            placeholder="you@example.com"
             className={styles.input}
           />
         </div>
@@ -98,6 +100,7 @@ export function ContactForm() {
           name="message"
           required
           rows={5}
+          placeholder="A show, an installation, a collaboration — what are you dreaming up?"
           className={`${styles.input} ${styles.textarea}`}
         />
       </div>

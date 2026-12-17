@@ -93,6 +93,11 @@ export default function WorkIndex() {
                   </span>
                   <span className={`${styles.rowMeta} label-mono`}>
                     {project.medium}
+                    {project.context && (
+                      <span className={styles.rowContext}>
+                        {project.context}
+                      </span>
+                    )}
                   </span>
                   <span className={`${styles.rowYear} label-mono`}>
                     {project.year}
