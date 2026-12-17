@@ -310,7 +310,47 @@
 
 /* Selected works */
 .works {
-  padding-block: var(--section);
+  padding-top: var(--section);
+  padding-bottom: calc(var(--section) * 0.6);
+}
+
+/* Funders and presenters: a quiet band that closes the page */
+.support {
+  padding-bottom: calc(var(--section) * 0.25);
+}
+
+.supportInner {
+  display: grid;
+  gap: clamp(2rem, 5vh, 3rem);
+}
+
+.supportInner::before {
+  content: '';
+  border-top: 1px solid var(--line);
+}
+
+.supportGroup {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  align-items: start;
+  gap: 1rem 2rem;
+}
+
+/* Sit the label on the centre line of the first row of marks */
+.supportGroup > h2 {
+  line-height: 1;
+  padding-top: 1.4rem;
+}
+
+@media (max-width: 760px) {
+  .supportGroup {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .supportGroup > h2 {
+    padding-top: 0;
+  }
 }
 
 .worksHeader {

@@ -1,0 +1,43 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem clamp(1.8rem, 4vw, 3.2rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Every line of the row is as tall as the tallest mark, so the label
+   beside it can sit on a known centre line */
+.row > li {
+  display: flex;
+  align-items: center;
+  min-height: 3.5rem;
+}
+
+.mark {
+  display: block;
+  height: var(--h, 36px);
+  width: auto;
+  max-width: 100%;
+  opacity: 0.82;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: var(--step-0);
+  line-height: 1.2;
+  color: var(--ink);
+  opacity: 0.82;
+}
+
+@media (max-width: 640px) {
+  .mark {
+    height: calc(var(--h, 36px) * 0.85);
+  }
+
+  .row > li {
+    min-height: 0;
+  }
+}

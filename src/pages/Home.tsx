@@ -1,7 +1,9 @@
 import { Link } from 'wouter'
 import { Meta } from '@/components/ui/Meta'
 import { ProjectCard } from '@/components/ui/ProjectCard'
+import { LogoRow } from '@/components/ui/LogoRow'
 import { featured, projects, type ProjectImage } from '@/data/projects'
+import { funders, presenters } from '@/data/supporters'
 import { profile } from '@/data/profile'
 import seo from '@/data/seo.json'
 import manifest from '@/data/image-manifest.json'
@@ -253,6 +255,20 @@ export default function Home() {
                 image={CARD_STILLS[project.slug]}
               />
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Funders and presenters */}
+      <section className={styles.support} aria-label="Funders and presenters">
+        <div className={`container ${styles.supportInner}`}>
+          <div className={styles.supportGroup}>
+            <h2 className="label-mono">Supported by</h2>
+            <LogoRow items={funders} label="Funders" />
+          </div>
+          <div className={styles.supportGroup}>
+            <h2 className="label-mono">Presented with</h2>
+            <LogoRow items={presenters} label="Presenters" />
           </div>
         </div>
       </section>

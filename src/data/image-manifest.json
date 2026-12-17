@@ -299,6 +299,22 @@
     "city-of-london": {
       "width": 70,
       "height": 96
+    },
+    "ontario-arts-council": {
+      "width": 506,
+      "height": 128
+    },
+    "ocean-week-canada": {
+      "width": 287,
+      "height": 128
+    },
+    "nuit-blanche-london": {
+      "width": 239,
+      "height": 128
+    },
+    "city-of-waterloo": {
+      "width": 347,
+      "height": 128
     }
   },
   "covers": {
