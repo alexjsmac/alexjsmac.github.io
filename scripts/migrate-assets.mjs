@@ -253,8 +253,9 @@ manifest.logos = {}
   manifest.logos['city-of-london'] = { width: info.width, height: info.height }
 }
 // Every other logo in src/assets/logos was placed by hand, already white on
-// transparent: the Ontario Arts Council's own reverse logo, and white
-// versions of the marks used on the BluHeron site (see src/data/supporters.ts).
+// transparent: the Canada Council for the Arts' and Ontario Arts Council's
+// own reverse logos, and white versions of the marks used on the BluHeron
+// site (see src/data/supporters.ts).
 // Record their sizes too, so a re-run keeps them in the manifest.
 for (const file of await readdir(LOGOS_OUT)) {
   const slug = path.basename(file, '.png')

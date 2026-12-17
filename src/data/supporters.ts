@@ -6,8 +6,7 @@ import manifest from './image-manifest.json'
  * Every mark in src/assets/logos is white artwork on a transparent ground
  * (the organisation's own reverse version where one exists), so it sits on
  * the dark site without a filter. An entry without a `slug` shows its name
- * in type until artwork arrives; adding the logo later is a one-word change
- * here with no layout change.
+ * in type, so a funder can be listed before its artwork arrives.
  */
 export interface Supporter {
   name: string
@@ -31,7 +30,11 @@ function supporter(name: string, slug?: string, scale?: number): Supporter {
 }
 
 export const funders: Supporter[] = [
-  supporter('Canada Council for the Arts'),
+  supporter(
+    'Canada Council for the Arts',
+    'canada-council-for-the-arts',
+    1.3,
+  ),
   supporter('Ontario Arts Council', 'ontario-arts-council', 1.3),
   supporter('London Arts Council', 'london-arts-council'),
   supporter('City of London', 'city-of-london'),
