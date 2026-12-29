@@ -31,6 +31,9 @@ Useful dev query params: `?q=high|mid|low|static` forces a quality tier
 (`static` = no WebGL, CSS gradient fallback — also what
 `prefers-reduced-motion` gets).
 
+`npm run test:smoke` runs the built site in headless Chromium (Playwright).
+`npm run verify` is what CI runs: lint, build, then the smoke test.
+
 ## One-time config
 
 - **Contact form:** create a form at formspree.io (pointing at the contact
