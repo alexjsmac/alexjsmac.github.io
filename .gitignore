@@ -11,6 +11,8 @@ node_modules
 dist
 dist-ssr
 *.local
+test-results
+playwright-report
 scripts/.cache
 # Source press photos (originals); pipeline outputs are committed
 images/
